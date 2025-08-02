@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Task manager</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Navbar: essentail for navigation and Menu page-->
+    <header>
+      <nav
+        class="navbar navbar-dark  bg-dark navbar-expand-lg navbar-expand-md navbar-expand-sm"
+      >
+        <div class="container-fluid">
+           <h1><a class="navbar-brand" href="#">Task Manager</a></h1>
+          <button class="btn btn-outline-primary text-white ms-auto mt-2" style="border: none;">Log in</button>
+          <button
+            class="navbar-toggler"
+            style="border: none;"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#nav"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse navbar-collapse" id="nav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link active" href="#">Dashboard</a>
+              </li>
+              <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Task</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+      <!-- Breadcrumb: Navigation Path -->
+      <nav class="m-3">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="#">Home</a></li>
+          <li class="breadcrumb-item"><a href="#">Dashboard</a></li>
+          <li class="breadcrumb-item active">task</li>
+        </ol>
+      </nav>
+    </header>
+    <main class="">
+      <div class="container-fluid">
+        <!-- Buttons: For Triggering Actions -->
+        <div class="conatiner-fluid">
+          <button
+            class="btn btn-outline-primary ms-3 btn-sm"
+            type="button"
+            data-bs-toggle="modal"
+            data-bs-target="#addtaskmodal"
+          >
+            Task
+          </button>
+        </div>
+        <!-- Card: used for show content structred format -->
+        <div class="card mt-3 mx-3">
+          <div class="card-header">
+            <h6>Task list</h6>
+          </div>
+          <div class="card-body">
+            <!--List Group:Displaying list format  -->
+            <ul class="list-group list-group-flush">
+              <li
+                class="list-group-item active d-flex justify-content-between align-items-center"
+              >
+                <span>Task 1<i class="fa fa-star ms-2"></i></span>
+                <!-- Badge: Indicates a message -->
+                <span class="badge bg-success rounded-pill">new</span>
+              </li>
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                task 2
+                <span class="badge bg-warning rounded-pill">in progress</span>
+              </li>
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+              >
+                task 3
+                <span class="badge bg-danger rounded-pill">cancelled</span>
+              </li>
+            </ul>
+          </div>
+          <!-- Modal:Critical for displaying alerts,notification and more deatiled information -->
+          <div class="modal fade" id="addtaskmodal">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">Add task</h5>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <form action="">
+                    <div class="mb-2">
+                      <label for="addtask" class="form-label">task name</label>
+                      <input
+                        class="form-control"
+                        type="text"
+                        id="addtask"
+                        placeholder="Enter Task Name"
+                      />
+                    </div>
+                    <div class="mb-2">
+                      <label for="description" class="form-label"
+                        >task description</label
+                      >
+                      <textarea
+                        class="form-control"
+                        name="taskdescription"
+                        id="description"
+                        placeholder="Enter Task Description"
+                      ></textarea>
+                    </div>
+                    <div class="mb-3">
+                      <label for="taskstatus" class="form-label"
+                        >task status</label
+                      >
+                      <select
+                        class="form-control"
+                        name="select"
+                        id="taskstatus"
+                      >
+                        <option selected>New</option>
+                        <option>In-progress</option>
+                        <option>completed</option>
+                        <option>cancelled</option>
+                      </select>
+                    </div>
+                    <div class="modal-footer d-flex justify-content-between">
+                      <button class="btn btn-outline-primary btn-sm">
+                        Save task
+                      </button>
+                      <button
+                        class="btn btn-outline-danger btn-sm"
+                        data-bs-dismiss="modal"
+                      >
+                        Close
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Dropdowns: usefull for provding links of actions or filters -->
+        <div class="dropdown">
+          <button
+            type="button"
+            class="mt-3 ms-3 dropdown-toggle btn btn-outline-secondary btn-sm"
+            data-bs-toggle="dropdown"
+            data-bs-target="#listdown"
+          >
+            Actions
+          </button>
+          <ul class="dropdown-menu" id="listdown">
+            <li><a class="dropdown-item" href="#">edit task</a></li>
+            <li><a class="dropdown-item" href="#">delete task</a></li>
+            <li><hr class="dropdown-divider" /></li>
+            <li><a class="dropdown-item" href="#">mark as completed</a></li>
+          </ul>
+        </div>
+        <!--Navs and tabs:All organizing content into different sections or views  -->
+        <div class="container-fluid ps-3 mt-3">
+          <ul class="nav nav-tabs">
+            <li class="nav-item">
+              <button
+                class="nav-link active"
+                data-bs-toggle="tab"
+                data-bs-target="#alltasks"
+              >
+                All tasks
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#completedtasks"
+              >
+                Completed tasks
+              </button>
+            </li>
+            <li class="nav-item">
+              <button
+                class="nav-link"
+                data-bs-toggle="tab"
+                data-bs-target="#pendingtasks"
+              >
+                Pending tasks
+              </button>
+            </li>
+          </ul>
+          <div class="tab-content mt-2">
+            <div class="tab-pane fade active show" id="alltasks">
+              <p>All tasks are showed here</p>
+            </div>
+            <div class="tab-pane fade" id="completedtasks">
+              <p>Completed tasks are showed here</p>
+            </div>
+            <div class="tab-pane fade" id="pendingtasks">
+              <p>Pending tasks are showed here</p>
+            </div>
+          </div>
+          <!-- Pagination:To navigate the current page to display -->
+          <nav>
+            <ul class="pagination mt-4 justify-content-center">
+              <li class="page-item">
+                <a class="page-link" href="#">Previous</a>
+              </li>
+              <li class="page-item">
+                <a class="page-link active" href="#">1</a>
+              </li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link disabled" href="#">Next</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="d-flex justify-content-around">
+            <!-- Tooltip: used to display the simle content to hover the button -->
+            <button
+              type="button"
+              class="btn btn-outline-primary btn-sm"
+              data-bs-toggle="tooltip"
+              data-bs-title="It's your Document"
+              data-bs-placement="top"
+            >
+              Go to document
+            </button>
+            <!-- Popover:Similar to tooltip but more contents and information providing to hover the button-->
+            <button
+              type="button"
+              class="btn btn-outline-danger btn-sm"
+              data-bs-toggle="popover"
+              data-bs-title="Task status"
+              data-bs-content="dfjhknbxgrdtgkjbvjgdytrfukhctrfyhcttyxs5"
+
+            >
+              Save task
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/core@1.7.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@floating-ui/dom@1.7.0"></script>
+    <script src="boot/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+
+      const popoverTriggerList = document.querySelectorAll('[data-bs-toggle="popover"]')
+      const popoverList = [...popoverTriggerList].map(popoverTriggerEl => new bootstrap.Popover(popoverTriggerEl))
+    </script>
+  </body>
+</html>
